@@ -31,11 +31,11 @@ The "CSV" non-terminal is a part of the "assertion" and "parameter" production r
 
 ### The "Assertion" non-terminal is used for both the id and text assertion
 
-This clearly means that an id assertion could take the form [value, value; value=value, value, value, ...], while a text assertion could take the form [value]. While both of these forms would appear to be valid strings for an xml id attribute and the meaning of a "text assetion", respectively, I think it's a bit confusing for the grammar to be specified like this. It provides a strong implication that the assertions have the same semantics, when in fact the intended semantics for the id assertion and text assertion are different. 
+This clearly means that an id assertion could take the form [value, value; value=value, value, value, ...], while a text assertion could take the form [value]. While both of these forms would appear to be valid strings for an xml id attribute and the meaning of a "text assetion", respectively, I think it's a bit confusing for the grammar to be specified like this. It provides the strong implication that the assertions have the same semantics. In fact, the intended semantics for an id assertion and text assertion are different, as I understand it. 
 
 ### The grammar allows an assertion to be appended to any terminus condition 
 
-At present, the specification only describes semantics for a text assertion when it is part of a character offset terminus. There may be an intention here to utilize assertions for other types of terminus types, however, this is not mentioned in the specification and it is thus unclear as to the meaning of an assertion when part of the other terminus types.  
+At present, the specification only describes semantics for a text assertion when it is part of a character offset terminus. There may be an intention here to utilize assertions for other terminus types, however, this is not mentioned in the specification. It is thus unclear as to the meaning of an assertion, when part of the other terminus types.  
 
 ### Repeated indirection operators
 
@@ -43,7 +43,7 @@ The "local_path" non-terminal is a bit odd in that it appears to be able to prod
 
 ## Implementing the specification
 
-The following two issues relate to the grammar and some issues that arose from trying to implement the specification. 
+The following two issues relate to the grammar and other issues that arose from trying to implement the CFI specification. 
 
 ### Step references to child nodes use even and odd positive integers to specify the type of step reference
 
@@ -66,17 +66,17 @@ The Chrome parser, accessed through window.DOMParser, produces text nodes for wh
     <child></child><child></child>
   </parent>
 
-However, using the Chrome window.DOMParser, the first would produce the following list of child nodes for the "parent" element: 
+However, when using the Chrome window.DOMParser the first would produce the following list of child nodes for the "parent" element: 
 
-[textNode, elementNode, textNode, elementNode, textNode]
+[textNode, elementNode, textNode, elementNode, textNode] 
 
-The textNodes would consist of whitepace and carriage returns. 
+...where the textNodes would consist of whitepace and carriage returns.
 
 The second example would produce the following list of child nodes: 
 
 [textNode, elementNode, elementNode, textNode]
 
-The first case results in a list that would be consistent with the even and odd integer indexing scheme specified for CFIs; the element nodes are the even nodes, the non-element nodes are the odd nodes, assuming the index starts at 1. However, this is upset in the second case by "cosmetic" changes to the xml document - when the Chrome parser is used. Other parsers may have different behaviour (perhaps injecting empty text nodes between adjacent xml elements).
+The first case results in a list that would be consistent with the even and odd integer indexing scheme specified for CFIs; the element nodes are the even nodes and the non-element nodes are the odd nodes, assuming the index starts at 1. However, this is upset in the second case by "cosmetic" changes to the xml document - when the Chrome parser is used. Other parsers may have different behaviour (perhaps injecting empty text nodes between adjacent xml elements).
 
 Clearly, a developer implementing the CFI specification needs to be acutely aware of how a specific xml parser behaves, and how cosmetic changes in the structure of xml elements in a document might change the parsed object representation of that document.
 
