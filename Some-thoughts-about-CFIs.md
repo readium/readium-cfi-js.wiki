@@ -84,9 +84,9 @@ Given this issue, the most robust way to implement node identification using CFI
 
 A text-node step (an odd positive integer) has to be handled differently. As empty non-element nodes may not be created by a parser in some circumstances, their presence must be inferred to correctly index into the child list. The presence of a non-element node should be inferred in the following cases for a given set of child nodes:
 
-1) The first child in the set is an element node: As it is relevant to the CFI specification, the first node in the list should be a non-element node; increment the non-element index by 1. 
-2) Two adjacent element nodes: A missing non-element node can be inferred here, and the non-element index should be incremented by 1. 
-3) The last element in the list is an element node: As it is relevant to the CFI specification, there should be a non-element node in the last position; increment the non-element index by 1. 
+* The first child in the set is an element node: As it is relevant to the CFI specification, the first node in the list should be a non-element node; increment the non-element index by 1. 
+* Two adjacent element nodes: A missing non-element node can be inferred here, and the non-element index should be incremented by 1. 
+* The last element in the list is an element node: As it is relevant to the CFI specification, there should be a non-element node in the last position; increment the non-element index by 1. 
 
 Given that the index positions of element nodes in the child set are required to infer missing non-element nodes, element nodes should NOT be filtered from the child set.
 
