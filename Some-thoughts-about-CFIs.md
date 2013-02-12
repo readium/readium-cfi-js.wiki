@@ -10,9 +10,11 @@ Comments are welcome, of course. I'm sure there are parts of the spec I missed, 
 
 ## Grammar and specification issues
 
-Most of the things I'll cover regarding the CFI grammar are probably what I'd classify as nit-picking, oddities and edge cases. Generally speaking, and while it is beyond my expertise to know how useful CFIs are as an approach to intra-EPUB referencing and indexing, from a technical perspective the CFI grammar and specification appears sound and can be implemented. So, onto the issues...
+Most of the things I'll cover regarding the CFI grammar are probably what I'd classify as nit-picking, oddities and edge cases. Generally speaking, my opinion is that the CFI grammar and specification appear sound and can be implemented - although it is beyond my expertise to know how useful CFIs are as an approach to intra-EPUB referencing and indexing. 
 
-The first two issues are related, in that they deal with the "assertion," "CSV" and "parameter" described in the CFI grammar.  
+So, onto the issues...
+
+The first two issues are related in that they deal with the "assertion," "CSV" and "parameter" described in the CFI grammar.  
 
 ### The "CSV" non-terminal can produce syntax that is either confusing or has an undefined meaning
 
@@ -129,5 +131,4 @@ The API for the CFI library was designed to provide methods that could return in
 This approach has the disadvantage that the user has to know more about the details of how CFIs navigate through the contents of an EPUB. It also introduces some hidden coupling between the CFI library methods, and between the values of arguments to some of the library methods. However, it seems to be a reasonable balance between these problems and those inherent in processing CFIs in the browser context, as described previously. 
 
 The takeaway is that because interpreting a CFI requires multiple resources, accessed in sequence, reading system designers need to give some thought to how CFI interpretation is going to work with the rest of the Reading system - such as resource retrieval, the object representation of EPUB documents and the rendering of documents to the screen. This is particularly true in the context of an HTML 5 client-side web-application. 
-
 
