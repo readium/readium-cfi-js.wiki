@@ -99,7 +99,7 @@ In light of the discussion above, the use of even and odd positive integers in t
 
 Additionally, the current grammar allows for syntactically valid productions of steps that have no obvious meaning, such as "...\2\3\4\3..." This sequence of four steps contains element steps after text node steps. As mentioned above, since non-element nodes are leaf nodes in XML, it would seem that this syntax describes a set of step references that cannot be followed. 
 
-### 2. Implementing the CFI specification in a Javascript library for client-side applications, and Readium
+### 2. Implementing the CFI specification in a Javascript library for client-side applications
 
 There are a number of issues that came up related to implementing CFI support in a client-side reading system - Readium, in this case. 
 
