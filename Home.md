@@ -1,1 +1,1 @@
-Welcome to the EPUBCFI wiki!
+[Thoughts about CFIs](https://github.com/readium/EPUBCFI/wiki/Some-thoughts-on-CFIs)
