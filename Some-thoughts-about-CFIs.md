@@ -45,7 +45,7 @@ The "local_path" non-terminal is a bit odd in that it appears to be able to prod
 
 The following two issues relate to the grammar and other issues that arose from trying to implement the CFI specification. 
 
-### Step references to child nodes use even and odd positive integers to specify the type of step reference
+### 1. Step references to child nodes use even and odd positive integers to specify the type of step reference
 
 Section 3.1.1 of the CFI specification describes the semantics of a step reference to a child node. Even positive integers in a step reference point to xml elements, while odd positive integers point to collections of non-element nodes. The intention of these semantics is to ensure that "node identification is not sensitive to XML parser handling of whitespace text nodes, CDATA sections and entity references." This makes perfect sense from a logical perspective. 
 
@@ -99,7 +99,7 @@ In light of the discussion above, the use of even and odd positive integers in t
 
 Additionally, the current grammar allows for syntactically valid productions of steps that have no obvious meaning, such as "...\2\3\4\3..." This sequence of four steps contains element steps after text node steps. As mentioned above, since non-element nodes are leaf nodes in XML, it would seem that this syntax describes a set of step references that cannot be followed. 
 
-### Implementing the CFI specification in a Javascript library for client-side applications, and Readium
+### 2. Implementing the CFI specification in a Javascript library for client-side applications, and Readium
 
 There are a number of issues that came up related to implementing CFI support in a client-side reading system - Readium, in this case. 
 
