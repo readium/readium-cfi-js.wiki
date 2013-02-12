@@ -1,1 +1,1 @@
-[Some thoughts about CFIs](https://github.com/readium/EPUBCFI/wiki/Some-thoughts-on-CFIs)
+[Some thoughts about CFIs](https://github.com/readium/EPUBCFI/wiki/Some-thoughts-about-CFIs)
