@@ -2,9 +2,13 @@ https://github.com/readium/readium-cfi-js/branches/all
 
 # Features
 
-* https://github.com/readium/readium-cfi-js/tree/feature/NA  
+* https://github.com/readium/readium-cfi-js/tree/feature/range-interpreter  
 _N/A_  
-**STATUS**: N/A
+**STATUS**: Ongoing (Juan Corona)
+
+* https://github.com/readium/readium-cfi-js/tree/feature/cfi-range-edge-cases  
+_N/A_  
+**STATUS**: Ongoing (Juan Corona)
 
 # Tagged releases
 
